@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Аллея земляков — Волгоград</title>
+<style>
+:root{
+  --tsar:#8b5e34; --sov:#b03a2e; --mod:#1f5f8b; --ink:#222; --soft:#666;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;color:var(--ink);line-height:1.6}
+header.hero{
+  background:url('https://commons.wikimedia.org/wiki/Special:FilePath/%D0%9C%D0%BE%D0%BD%D1%83%D0%BC%D0%B5%D0%BD%D1%82%20%C2%AB%D0%A0%D0%BE%D0%B4%D0%B8%D0%BD%D0%B0-%D0%BC%D0%B0%D1%82%D1%8C%20%D0%B7%D0%BE%D0%B2%D1%91%D1%82!%C2%BB%20%D0%BD%D0%B0%20%D0%9C%D0%B0%D0%BC%D0%B0%D0%B5%D0%B2%D0%BE%D0%BC%20%D0%BA%D1%83%D1%80%D0%B3%D0%B0%D0%BD%D0%B5.jpg?width=1920') center 30%/cover no-repeat #dfe6ec;
+  min-height:340px;display:flex;align-items:flex-end;position:relative
+}
+header.hero .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.62))}
+header.hero .inner{position:relative;padding:26px 24px 34px;max-width:1100px;width:100%;margin:0 auto}
+header.hero h1{color:#fff;font-size:44px;letter-spacing:.5px;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+header.hero p{color:#f2ede4;font-size:18px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+nav{background:#fff;border-bottom:1px solid #e6e6e6;position:sticky;top:0;z-index:50}
+nav .wrap{max-width:1100px;margin:0 auto;display:flex;gap:6px;padding:10px 16px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:7px 14px;border-radius:20px;font-size:15px}
+nav a:hover{background:#f0f0f0}
+main{max-width:1100px;margin:0 auto;padding:0 16px 60px}
+section{margin-top:56px}
+section h2{font-size:30px;margin-bottom:6px}
+.era-tag{display:inline-block;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.era-tsar .era-tag{color:var(--tsar)} .era-sov .era-tag{color:var(--sov)} .era-mod .era-tag{color:var(--mod)}
+section h2::after{content:"";display:block;width:64px;height:4px;border-radius:2px;margin-top:8px}
+.era-tsar h2::after{background:var(--tsar)} .era-sov h2::after{background:var(--sov)} .era-mod h2::after{background:var(--mod)}
+section p.intro{color:var(--soft);max-width:760px;margin-bottom:22px}
+/* карусель */
+.carousel{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:6px 2px 18px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 320px;max-width:86vw;background:#fff;border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;scroll-snap-align:start;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.photo{position:relative;aspect-ratio:4/3;background:#f2f2f2;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block}
+.photo.noimg::before{content:attr(data-in);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:700;color:#c9c9c9}
+.card .body{padding:16px 18px 18px}
+.card h3{font-size:20px;margin-bottom:2px}
+.card .years{color:var(--soft);font-size:14px;margin-bottom:10px}
+.card .fact{font-size:15px;margin-bottom:12px}
+.card .place{font-size:13px;color:var(--soft);border-top:1px dashed #e2e2e2;padding-top:10px}
+.card a.more{display:inline-block;margin-top:10px;font-size:14px;text-decoration:none;font-weight:600}
+.era-tsar .card a.more{color:var(--tsar)} .era-sov .card a.more{color:var(--sov)} .era-mod .card a.more{color:var(--mod)}
+.arrows{display:flex;gap:10px;margin-top:4px}
+.arrow{width:42px;height:42px;border-radius:50%;border:1px solid #d9d9d9;background:#fff;font-size:20px;cursor:pointer;color:var(--ink);transition:.15s}
+.arrow:hover{background:#f0f0f0}
+/* карта */
+.map-box{border:1px solid #e8e8e8;border-radius:14px;overflow:hidden;margin-top:8px}
+.map-box iframe{width:100%;height:440px;border:0;display:block}
+.legend{font-size:15px;color:var(--soft);margin-top:14px}
+.legend b{color:var(--ink)}
+/* квиз */
+.quiz-q{margin-bottom:26px;padding:18px 20px;border:1px solid #ececec;border-radius:12px}
+.quiz-q h4{font-size:17px;margin-bottom:10px}
+.quiz-q label{display:block;padding:7px 10px;border-radius:8px;cursor:pointer;font-size:15px}
+.quiz-q label:hover{background:#f6f6f6}
+#quizResult{font-size:18px;font-weight:700;margin-top:8px}
+button.primary{background:var(--mod);color:#fff;border:0;padding:12px 26px;border-radius:24px;font-size:16px;cursor:pointer}
+button.primary:hover{filter:brightness(1.08)}
+footer{border-top:1px solid #e6e6e6;margin-top:60px;padding:26px 16px;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:600px){
+  header.hero h1{font-size:32px}
+  .card{flex-basis:82vw}
+  .arrow{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="overlay"></div>
+  <div class="inner">
+    <h1>Аллея земляков</h1>
+    <p>Земляки Волгограда — от Сарепты до наших дней</p>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#about">О сайте</a>
+    <a href="#tsar">Царицынская эпоха</a>
+    <a href="#sov">Советская эпоха</a>
+    <a href="#mod">Современность</a>
+    <a href="#map">Карта</a>
+    <a href="#quiz">Викторина</a>
+  </div>
+</nav>
+
+<main>
+
+<section id="about">
+  <h2>О сайте</h2>
+  <p class="intro">Добро пожаловать на аллею земляков! Здесь собраны люди, прославившие наш город в разные времена: академики и полярники царицынской эпохи, композиторы и космонавты сталинградских лет, чемпионы и артисты современного Волгограда. Листайте карточки, найдите земляков на карте и проверьте себя в викторине.</p>
+</section>
+
+<section class="era-tsar" id="tsar">
+  <span class="era-tag">Царицынская эпоха</span>
+  <h2>Учёные и путешественники</h2>
+  <p class="intro">В XVIII–XIX веках из Царицына и его окрестностей выходили люди, чьи имена остались в науке и географии всей страны.</p>
+  <div class="carousel">
+    <div class="track" id="track-tsar">
+      <article class="card">
+        <div class="photo" data-in="ИГ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Joseph_Hamel.jpg?width=600" alt="Иосиф Гамель" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Иосиф Гамель</h3>
+          <div class="years">1788, Сарепта — 1862, Лондон</div>
+          <p class="fact">Академик Петербургской академии наук. Благодаря ему Россия познакомилась с фотографией в год её изобретения: он привёз документы Ньепса и Дагера и первым из российских академиков побывал в Америке.</p>
+          <div class="place">Родился в немецкой колонии Сарепта — ныне музей-заповедник «Старая Сарепта» в Волгограде.</div>
+          <a class="more" href="https://new.ras.ru/academy-new/staff/akademiki/gamel-iosif-khristianovich/" target="_blank" rel="noopener">Биография на сайте РАН →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="ИМ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/MushketovIV.jpg?width=600" alt="Иван Мушкетов" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Иван Мушкетов</h3>
+          <div class="years">1850, станица Алексеевская — 1902, Санкт-Петербург</div>
+          <p class="fact">Геолог и географ. Разработал первую научно обоснованную схему геологического строения Средней Азии, за исследования получил высшую награду Русского географического общества — золотую Константиновскую медаль.</p>
+          <div class="place">Родился в станице Алексеевской (ныне Урюпинский район Волгоградской области).</div>
+          <a class="more" href="https://rgo.ru/activity/redaction/articles/ivan-mushketov-chelovek-s-kamennym-serdtsem/" target="_blank" rel="noopener">Статья РГО →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="НБ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Begichev.jpg?width=600" alt="Никифор Бегичев" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Никифор Бегичев</h3>
+          <div class="years">1874, село Царёв — 1928, Таймыр</div>
+          <p class="fact">Полярный путешественник. Участник экспедиции Эдуарда Толля, спас будущего Верховного правителя России Александра Колчака, открыл острова Большой и Малый Бегичев. Дважды награждён золотой медалью Академии наук.</p>
+          <div class="place">Родился в селе Царёв (ныне Ленинский район Волгоградской области).</div>
+          <a class="more" href="https://rgo.ru/activity/redaction/articles/bolshoy-nikifor-kak-chelovek-bez-obrazovaniya-dvazhdy-poluchil-medal-akademii-nauk/" target="_blank" rel="noopener">Статья РГО →</a>
+        </div>
+      </article>
+    </div>
+    <div class="arrows">
+      <button class="arrow" data-target="track-tsar" data-dir="-1">‹</button>
+      <button class="arrow" data-target="track-tsar" data-dir="1">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="era-sov" id="sov">
+  <span class="era-tag">Советская эпоха</span>
+  <h2>Песни, космос и кино</h2>
+  <p class="intro">В советские годы город рождал артистов, композиторов и героев, чьи имена знает вся страна.</p>
+  <div class="carousel">
+    <div class="track" id="track-sov">
+      <article class="card">
+        <div class="photo" data-in="АП"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0_%D0%9F%D0%B0%D1%85%D0%BC%D1%83%D1%82%D0%BE%D0%B2%D0%B0.jpg?width=600" alt="Александра Пахмутова" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Александра Пахмутова</h3>
+          <div class="years">1929, Бекетовка</div>
+          <p class="fact">Композитор, народная артистка СССР, Герой Труда России. Автор песен «Нежность», «Надежда», «Магадан», «Главное, ребята, сердцем не стареть». На её сайте можно послушать и прочитать ноты более трёхсот песен.</p>
+          <div class="place">Родилась в посёлке Бекетовка — ныне южный район Волгограда.</div>
+          <a class="more" href="https://pakhmutova.ru/" target="_blank" rel="noopener">Официальный сайт с песнями →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="ВМ"><img src="https://ru.wikipedia.org/wiki/Special:FilePath/%D0%9C%D0%B8%D0%B3%D1%83%D0%BB%D1%8F,_%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80_%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%D0%B8%D1%87.png?width=600" alt="Владимир Мигуля" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Владимир Мигуля</h3>
+          <div class="years">1945, Сталинград — 1996, Москва</div>
+          <p class="fact">Композитор и певец. Автор «Травы у дома» — первого общественного гимна российской космонавтики — и «Поговори со мною, мама». Его песни исполняли Кобзон, Ротару, Толкунова, группа «Земляне».</p>
+          <div class="place">Родился и вырос в Сталинграде, учился в Волгоградском медицинском институте.</div>
+          <a class="more" href="https://www.culture.ru/persons/9783/vladimir-migulya" target="_blank" rel="noopener">Биография на «Культура.РФ» →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="ЮМ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%AE.%D0%92._%D0%9C%D0%B0%D0%BB%D1%8B%D1%88%D0%B5%D0%B2.jpg?width=600" alt="Юрий Малышев" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Юрий Малышев</h3>
+          <div class="years">1941, Николаевск — 1999, Звёздный городок</div>
+          <p class="fact">Лётчик-космонавт СССР, дважды Герой Советского Союза. Командир кораблей «Союз Т-2» и «Союз Т-11», провёл в космосе почти 12 суток. Его именем назван спортивный комплекс в родном Николаевске.</p>
+          <div class="place">Родился в городе Николаевске Волгоградской области.</div>
+          <a class="more" href="https://www.roscosmos.ru/1929/" target="_blank" rel="noopener">Страница на сайте Роскосмоса →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="ЭК"><img src="https://ru.wikipedia.org/wiki/Special:FilePath/%D0%AD%D0%BB%D0%B5%D0%BC_%D0%9A%D0%BB%D0%B8%D0%BC%D0%BE%D0%B2.jpg?width=600" alt="Элем Климов" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Элем Климов</h3>
+          <div class="years">1933, Сталинград — 2003, Москва</div>
+          <p class="fact">Кинорежиссёр, автор фильмов «Добро пожаловать, или Посторонним вход воспрещён» и «Иди и смотри» — главной картины о войне в оценке критиков. Снимал с женой, режиссёром Ларисой Шепитько.</p>
+          <div class="place">Родился в Сталинграде; пережил бомбёжку города в 1942 году.</div>
+          <a class="more" href="https://www.kinopoisk.ru/name/307345/" target="_blank" rel="noopener">Фильмография на Кинопоиске →</a>
+        </div>
+      </article>
+    </div>
+    <div class="arrows">
+      <button class="arrow" data-target="track-sov" data-dir="-1">‹</button>
+      <button class="arrow" data-target="track-sov" data-dir="1">›</button>
+    </div>
+  </div>
+</section>
+
+<section class="era-mod" id="mod">
+  <span class="era-tag">Современный Волгоград</span>
+  <h2>Спорт и сцена</h2>
+  <p class="intro">Сегодня прославленных земляков можно увидеть на Олимпиадах, в кино и на театральных сценах.</p>
+  <div class="carousel">
+    <div class="track" id="track-mod">
+      <article class="card">
+        <div class="photo" data-in="ЕИ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/%D0%95%D0%BB%D0%B5%D0%BD%D0%B0_%D0%98%D1%81%D0%B8%D0%BD%D0%B1%D0%B0%D0%B5%D0%B2_%D0%B2_%D0%9A%D1%80%D0%B5%D0%BC%D0%BB%D0%B5.jpg?width=600" alt="Елена Исинбаева" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://commons.wikimedia.org/wiki/Special:FilePath/Isinbaeva.JPG?width=600'}else{this.closest('.photo').classList.add('noimg');this.remove()}"></div>
+        <div class="body">
+          <h3>Елена Исинбаева</h3>
+          <div class="years">1982, Волгоград</div>
+          <p class="fact">Прыгунья с шестом, двукратная олимпийская чемпионка (2004, 2008), бронзовый призёр Игр-2012. Установила 28 мировых рекордов, её высота 5,06 м до сих пор непокорена.</p>
+          <div class="place">Родилась в Волгограде, окончила Волгоградскую академию физической культуры.</div>
+          <a class="more" href="https://www.rbc.ru/person/64ba97509a794798c0d10b15" target="_blank" rel="noopener">Досье и рекорды →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="МО"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Opalev_Maksim_C-1_2.jpg?width=600" alt="Максим Опалев" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Максим Опалев</h3>
+          <div class="years">1979, Волгоград</div>
+          <p class="fact">Гребец на каноэ, олимпийский чемпион 2008 года в каноэ-одиночке на 500 метров, 13-кратный чемпион мира. Его пекинское золото — пока последнее в этой дисциплине.</p>
+          <div class="place">Родился в Волгограде, выступал за волгоградский «Спартак».</div>
+          <a class="more" href="https://www.kayak-canoe.ru/ru/sorevnovaniya/galereya-slavy/item/955-opalev-maksim-aleksandrovich" target="_blank" rel="noopener">Галерея славы федерации гребли →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="ЛИ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Larisa_Ilchenko_02.jpg?width=600" alt="Лариса Ильченко" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Лариса Ильченко</h3>
+          <div class="years">1988, Волгоград</div>
+          <p class="fact">Пловчиха, первая в истории олимпийская чемпионка на открытой воде — марафон 10 км на Играх-2008 в Пекине. Восьмикратная чемпионка мира, введена в Международный зал славы марафонского плавания.</p>
+          <div class="place">Родилась в Волгограде.</div>
+          <a class="more" href="https://www.worldaquatics.com/athletes/1015854/larisa-ilchenko" target="_blank" rel="noopener">Профиль World Aquatics →</a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="photo" data-in="КЛ"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kamil_Larin_new.jpg?width=600" alt="Камиль Ларин" loading="lazy" onerror="this.closest('.photo').classList.add('noimg');this.remove()"></div>
+        <div class="body">
+          <h3>Камиль Ларин</h3>
+          <div class="years">1966, Волгоград</div>
+          <p class="fact">Актёр, один из основателей театра «Квартет И». Зрителям известен по спектаклям «День радио», «День выборов» и фильмам «О чём говорят мужчины». Выпустил два сборника стихов.</p>
+          <div class="place">Родился в Волгограде.</div>
+          <a class="more" href="https://kvartet-i.ru/actors/larin" target="_blank" rel="noopener">Страница на сайте театра →</a>
+        </div>
+      </article>
+    </div>
+    <div class="arrows">
+      <button class="arrow" data-target="track-mod" data-dir="-1">‹</button>
+      <button class="arrow" data-target="track-mod" data-dir="1">›</button>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <h2>Земляки на карте</h2>
+  <p class="intro">На карте отмечены места рождения земляков — от Сарепты на юге Волгограда до Царёва и Николаевска.</p>
+  <div class="map-box">
+    <iframe src="https://yandex.ru/map-widget/v1/?ll=44.0%2C49.5&z=6&pt=44.5736%2C48.4439%2Cpm2rdm~41.9550%2C50.1714%2Cpm2rdm~45.4183%2C48.7278%2Cpm2rdm~44.4770%2C48.5753%2Cpm2rdm~45.4797%2C50.0314%2Cpm2rdm~44.5133%2C48.7080%2Cpm2rdm" allowfullscreen="true" loading="lazy" title="Карта мест рождения земляков"></iframe>
+  </div>
+  <p class="legend"><b>Сарепта</b> — Иосиф Гамель · <b>станица Алексеевская</b> — Иван Мушкетов · <b>село Царёв</b> — Никифор Бегичев · <b>Бекетовка</b> — Александра Пахмутова · <b>Николаевск</b> — Юрий Малышев · <b>Волгоград</b> — Владимир Мигуля, Элем Климов, Елена Исинбаева, Максим Опалев, Лариса Ильченко, Камиль Ларин</p>
+</section>
+
+<section id="quiz">
+  <h2>Викторина</h2>
+  <p class="intro">Десять вопросов о земляках. Отметьте ответы и нажмите «Проверить».</p>
+  <div id="quizForm">
+    <div class="quiz-q" data-answer="1"><h4>1. В каком месте родился академик Иосиф Гамель?</h4>
+      <label><input type="radio" name="q1" value="0"> В Санкт-Петербурге</label>
+      <label><input type="radio" name="q1" value="1"> В немецкой колонии Сарепта</label>
+      <label><input type="radio" name="q1" value="2"> В Москве</label>
+      <label><input type="radio" name="q1" value="3"> В Лондоне</label></div>
+    <div class="quiz-q" data-answer="2"><h4>2. Какую службу первым организовал Иван Мушкетов?</h4>
+      <label><input type="radio" name="q2" value="0"> Синоптическую</label>
+      <label><input type="radio" name="q2" value="1"> Почтовую</label>
+      <label><input type="radio" name="q2" value="2"> Сейсмических наблюдений</label>
+      <label><input type="radio" name="q2" value="3"> Санинспекторскую</label></div>
+    <div class="quiz-q" data-answer="3"><h4>3. Кого спас полярник Никифор Бегичев во время экспедиции?</h4>
+      <label><input type="radio" name="q3" value="0"> Фритьофа Нансена</label>
+      <label><input type="radio" name="q3" value="1"> Александра Колчака</label>
+      <label><input type="radio" name="q3" value="2"> Эдуарда Толля</label>
+      <label><input type="radio" name="q3" value="3"> Георгия Седова</label></div>
+    <div class="quiz-q" data-answer="4"><h4>4. Какая песня Владимира Мигули стала гимном российской космонавтики?</h4>
+      <label><input type="radio" name="q4" value="0"> «Трава у дома»</label>
+      <label><input type="radio" name="q4" value="1"> «Поговори со мною, мама»</label>
+      <label><input type="radio" name="q4" value="2"> «Скрипка Паганини»</label>
+      <label><input type="radio" name="q4" value="3"> «Сокольники»</label></div>
+    <div class="quiz-q" data-answer="5"><h4>5. Командиром каких кораблей был космонавт Юрий Малышев?</h4>
+      <label><input type="radio" name="q5" value="0"> «Восток-1» и «Восход-2»</label>
+      <label><input type="radio" name="q5" value="1"> «Союз Т-2» и «Союз Т-11»</label>
+      <label><input type="radio" name="q5" value="2"> «Союз-19» и «Союз-26»</label>
+      <label><input type="radio" name="q5" value="3"> «Союз Т-12» и «Союз Т-15»</label></div>
+    <div class="quiz-q" data-answer="6"><h4>6. Какой фильм Элема Климова считается одной из главных картин о войне?</h4>
+      <label><input type="radio" name="q6" value="0"> «Похождения зубного врача»</label>
+      <label><input type="radio" name="q6" value="1"> «Прощание»</label>
+      <label><input type="radio" name="q6" value="2"> «Иди и смотри»</label>
+      <label><input type="radio" name="q6" value="3"> «Добро пожаловать»</label></div>
+    <div class="quiz-q" data-answer="7"><h4>7. Сколько мировых рекордов установила Елена Исинбаева?</h4>
+      <label><input type="radio" name="q7" value="0"> 12</label>
+      <label><input type="radio" name="q7" value="1"> 20</label>
+      <label><input type="radio" name="q7" value="2"> 28</label>
+      <label><input type="radio" name="q7" value="3"> 35</label></div>
+    <div class="quiz-q" data-answer="8"><h4>8. На какой дистанции Максим Опалев выиграл Олимпиаду-2008?</h4>
+      <label><input type="radio" name="q8" value="0"> 200 метров</label>
+      <label><input type="radio" name="q8" value="1"> 500 метров</label>
+      <label><input type="radio" name="q8" value="2"> 1000 метров</label>
+      <label><input type="radio" name="q8" value="3"> 10 километров</label></div>
+    <div class="quiz-q" data-answer="9"><h4>9. Что сделала Лариса Ильченко на Олимпиаде-2008 первым в истории?</h4>
+      <label><input type="radio" name="q9" value="0"> Выиграла марафонское плавание на 10 км</label>
+      <label><input type="radio" name="q9" value="1"> Проплыла бассейн за рекордное время</label>
+      <label><input type="radio" name="q9" value="2"> Установила мировой рекорд в баттерфляе</label>
+      <label><input type="radio" name="q9" value="3"> Стала капитаном сборной</label></div>
+    <div class="quiz-q" data-answer="10"><h4>10. В каком театре играет Камиль Ларин?</h4>
+      <label><input type="radio" name="q10" value="0"> МХАТ</label>
+      <label><input type="radio" name="q10" value="1"> Театр им. Вахтангова</label>
+      <label><input type="radio" name="q10" value="2"> «Квартет И»</label>
+      <label><input type="radio" name="q10" value="3"> «Современник»</label></div>
+    <button class="primary" id="checkQuiz">Проверить</button>
+    <button class="primary" id="resetQuiz" style="background:#888;margin-left:10px">Сбросить</button>
+    <p id="quizResult"></p>
+  </div>
+</section>
+
+</main>
+
+<footer>Аллея земляков · Волгоград</footer>
+
+<script>
+// карусели
+document.querySelectorAll('.arrow').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var track = document.getElementById(btn.dataset.target);
+    var card = track.querySelector('.card');
+    var step = card ? card.getBoundingClientRect().width + 18 : 320;
+    track.scrollBy({left: step * parseInt(btn.dataset.dir,10), behavior:'smooth'});
+  });
+});
+
+// викторина
+document.getElementById('checkQuiz').addEventListener('click', function(){
+  var blocks = document.querySelectorAll('.quiz-q');
+  var score = 0, answered = 0;
+  blocks.forEach(function(b){
+    var chosen = b.querySelector('input:checked');
+    b.querySelectorAll('label').forEach(function(l){ l.style.background=''; });
+    if(chosen){
+      answered++;
+      var ok = chosen.value === b.dataset.answer;
+      if(ok) score++;
+      chosen.closest('label').style.background = ok ? '#e4f4e4' : '#fbe4e4';
+      if(!ok){
+        var right = Array.prototype.find.call(b.querySelectorAll('input'), function(i){ return i.value === b.dataset.answer; });
+        if(right) right.closest('label').style.background = '#e4f4e4';
+      }
+    }
+  });
+  var res = document.getElementById('quizResult');
+  res.textContent = answered < blocks.length ? 'Ответьте на все вопросы: отвечено ' + answered + ' из ' + blocks.length + '.'
+    : (score >= 7 ? 'Отлично! ' + score + ' из 10 — земляки вам знакомы.' : score + ' из 10. Прогуляйтесь по аллее ещё раз и попробуйте снова.');
+});
+document.getElementById('resetQuiz').addEventListener('click', function(){
+  document.querySelectorAll('.quiz-q input').forEach(function(i){ i.checked = false; });
+  document.querySelectorAll('.quiz-q label').forEach(function(l){ l.style.background=''; });
+  document.getElementById('quizResult').textContent = '';
+});
+</script>
+</body>
+</html>
